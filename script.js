@@ -1,51 +1,57 @@
-
 const tracks = [
   {
     title:  "Golden Hour",
     artist: "JVKE",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    // CC-licensed warm acoustic track
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Tours/Enthusiast/Tours_-_01_-_Enthusiast.mp3",
     c1: "#c47f20",
     c2: "#5a3210"
   },
   {
     title:  "Blinding Lights",
     artist: "The Weeknd",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+    // CC-licensed synth/retro vibe
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/ccCommunity/Kai_Engel/Satin/Kai_Engel_-_04_-_Sentinel.mp3",
     c1: "#a01535",
     c2: "#3d0815"
   },
   {
     title:  "Levitating",
     artist: "Dua Lipa",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+    // CC-licensed upbeat pop feel
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3",
     c1: "#6030b0",
     c2: "#200a50"
   },
   {
     title:  "Stay With Me",
     artist: "Sam Smith",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+    // CC-licensed soulful ballad feel
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/ccCommunity/Kai_Engel/Satin/Kai_Engel_-_07_-_Intermezzo.mp3",
     c1: "#1a5ab0",
     c2: "#071a40"
   },
   {
     title:  "Sunflower",
     artist: "Post Malone",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+    // CC-licensed light, breezy feel
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_04_-_Murmur.mp3",
     c1: "#b09a10",
     c2: "#404004"
   },
   {
     title:  "Watermelon Sugar",
     artist: "Harry Styles",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
+    // CC-licensed fun, energetic vibe
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_05_-_As_Colorful_As_Ever.mp3",
     c1: "#c03030",
     c2: "#500a0a"
   },
   {
     title:  "Cruel Summer",
     artist: "Taylor Swift",
-    src:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3",
+    // CC-licensed upbeat summer feel
+    src:    "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Tours/Enthusiast/Tours_-_02_-_Enthusiast_(Instrumental).mp3",
     c1: "#20a060",
     c2: "#083020"
   }
