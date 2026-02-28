@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dynamic blurred background -->
+  <div class="scene-bg" id="sceneBg">
+    <div class="scene-layer" id="sceneLayer"></div>
+    <div class="scene-overlay"></div>
+  </div>
+
+  <!-- Player shell -->
+  <div class="player">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-top">
+        <span class="app-name">Music Player</span>
+        <span class="track-count-badge" id="trackBadge">0 songs</span>
+      </div>
+      <div class="list-scroll" id="listScroll"></div>
+    </div>
+
+    <!-- MAIN PANEL -->
+    <div class="main-panel">
+
+      <!-- Now Playing Area -->
+      <div class="np-area">
+
+        <!-- Album Art -->
+        <div class="art-shell" id="artShell">
+          <div class="art-inner" id="artInner">
+            <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+              <path d="M19 39V15.5L43 10V33.5"
+                stroke="rgba(255,255,255,0.18)" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12.5" cy="39" r="6.5"
+                stroke="rgba(255,255,255,0.18)" stroke-width="2.2"/>
+              <circle cx="36.5" cy="33.5" r="6.5"
+                stroke="rgba(255,255,255,0.18)" stroke-width="2.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Song Info + Like -->
+        <div class="info-strip">
+          <div class="info-left">
+            <div class="song-name" id="songName">Select a track</div>
+            <div class="song-by"   id="songBy">—</div>
+          </div>
+          <button class="btn-like" id="btnLike" aria-label="Like">
+            <svg width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path id="heartPath"
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67
+                   l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78
+                   l1.06 1.06L12 21.23l7.78-7.78
+                   1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Controls Area -->
+      <div class="ctrl-strip">
+
+        <!-- Progress Bar -->
+        <div class="prog-block">
+          <div class="prog-rail" id="progRail">
+            <div class="prog-fill" id="progFill">
+              <div class="prog-knob"></div>
+            </div>
+          </div>
+          <div class="prog-times">
+            <span class="prog-time" id="timeNow">0:00</span>
+            <span class="prog-time" id="timeTot">0:00</span>
+          </div>
+        </div>
+
+        <!-- Playback Buttons -->
+        <div class="btns-row">
+
+          <button class="ic-btn" id="btnShuffle" aria-label="Shuffle">
+            <svg width="19" height="19" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+            </svg>
+          </button>
+
+          <button class="ic-btn-nav" id="btnPrev" aria-label="Previous">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="19,20 9,12 19,4"/>
+              <rect x="5" y="4" width="2.5" height="16" rx="1.2"/>
+            </svg>
+          </button>
+
+          <button class="play-btn" id="btnPlay" aria-label="Play / Pause">
+            <svg id="playIco" width="22" height="22"
+              viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21"/>
+            </svg>
+            <svg id="pauseIco" width="22" height="22"
+              viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <rect x="5"  y="4" width="4" height="16" rx="1.5"/>
+              <rect x="15" y="4" width="4" height="16" rx="1.5"/>
+            </svg>
+          </button>
+
+          <button class="ic-btn-nav" id="btnNext" aria-label="Next">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,4 15,12 5,20"/>
+              <rect x="16.5" y="4" width="2.5" height="16" rx="1.2"/>
+            </svg>
+          </button>
+
+          <button class="ic-btn" id="btnRepeat" aria-label="Repeat">
+            <svg width="19" height="19" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+          </button>
+
+        </div>
+
+        <!-- Volume + Autoplay -->
+        <div class="vol-row">
+
+          <!-- Low volume icon -->
+          <svg class="vol-ic" width="14" height="14" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          </svg>
+
+          <!-- Volume bar -->
+          <div class="vol-rail" id="volRail">
+            <div class="vol-fill" id="volFill"></div>
+          </div>
+
+          <!-- High volume icon -->
+          <svg class="vol-ic" width="15" height="15" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+
+          <!-- Autoplay toggle -->
+          <div class="ap-toggle on" id="apToggle">
+            <div class="sw"></div>
+            <span class="ap-text">Autoplay</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio element -->
+  <audio id="aud"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
