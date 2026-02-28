@@ -1,0 +1,28 @@
+{
+  "name": "code_alpha_musicplayer",
+  "version": "1.0.0",
+  "description": "A sleek, modern web-based music player with an intuitive interface and rich features including play/pause, shuffle, repeat, volume control, favorites, and dynamic backgrounds.",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "music-player",
+    "audio-player",
+    "web-player",
+    "html5-audio",
+    "javascript",
+    "responsive-design",
+    "vanilla-js"
+  ],
+  "author": "fajrshaheen31",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fajrshaheen31/code_alpha_musicplayer.git"
+  },
+  "homepage": "https://github.com/fajrshaheen31/code_alpha_musicplayer#readme",
+  "license": "MIT",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
